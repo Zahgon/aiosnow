@@ -39,14 +39,7 @@ class FileWriter(FileHandler):
             f"open: {self.open}, written: {written}{unit}]>"
         )
 
-    def _open(self) -> BinaryIO:
-        self.bytes_written = 0
-        dir_path = os.path.dirname(self.file_path)
-        os.makedirs(dir_path, exist_ok=True)
-        return open(self.file_path, "wb")
 
-    def write(self, data: bytes) -> None:
-        self.bytes_written += self.file.write(data)
 
     def read(self) -> bytes:
         pass
@@ -58,11 +51,7 @@ class FileReader(FileHandler):
             f"<{self.__class__.__name__} [path: {self.file_path}, open: {self.open}]>"
         )
 
-    def _open(self) -> BinaryIO:
-        return open(self.file_path, "rb")
 
-    def read(self) -> bytes:
-        return self.file.read()
 
     def write(self, data: bytes) -> None:
         pass

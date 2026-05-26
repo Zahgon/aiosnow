@@ -68,15 +68,3 @@ class Client:
         self.base_url = get_url(str(self.config.address), bool(use_ssl))
         self.pool_size = pool_size
 
-    def get_session(self) -> Any:
-        connector_args = dict(limit=self.pool_size)  # type: Any
-
-        if self.config.session.use_ssl:
-            connector_args["verify_ssl"] = self.config.session.verify_ssl
-
-        return self.session_cls(
-            auth=self._auth,
-            skip_auto_headers=["Content-Type"],
-            response_class=self.response_cls,
-            connector=TCPConnector(**connector_args),
-        )

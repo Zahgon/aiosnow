@@ -29,37 +29,3 @@ class Pagestream(GetRequest):
         )
         return self._format_repr(params)
 
-    async def get_next(self, **kwargs: Any) -> AsyncGenerator:
-        if self.exhausted:
-            return
-
-        offset_limit = self._limit_total + self._offset_initial
-
-        # Max number of records is less than or equals the
-        # requested page size: set exhausted adjust the page size
-        if offset_limit <= self.limit:
-            self._limit = self._limit_total
-            self.exhausted = True
-        # Offset is greater or equals the offset limit: set exhausted
-        # and adjust the final page size
-        elif self.offset >= offset_limit:
-            self.exhausted = True
-            if self.offset == offset_limit:  # No need to fetch an empty page
-                return
-
-            # Adjust limit to get the last X records
-            # This could be a fraction of a really large page
-            self._limit = offset_limit - self._limit_total
-            self.log.debug(
-                f"{self._req_id}: Limit of {self.limit} records reached, setting exhausted"
-            )
-
-        response = await self.send(**kwargs)
-        self._offset += self._limit
-
-        if "next" not in response.links:
-            self.exhausted = True
-            self.log.debug(f"{self._req_id}: No more pages, setting exhausted")
-
-        await response.load_document()
-        yield response

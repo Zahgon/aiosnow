@@ -36,32 +36,15 @@ class MappedField(marshmallow.fields.Tuple):
     def _tuple_fields(self) -> Tuple[Union[Integer, String], String]:
         raise NotImplementedError
 
-    def _serialize(self, *args: Any, **kwargs: Any) -> Any:
-        obj = args[0]
-
-        if self.should_dump_text:
-            return obj.value
-
-        return obj.key
 
 
 class IntegerMap(MappedField, Integer):
-    def _deserialize(self, *args: Any, **kwargs: Any) -> Any:
-        result = super()._deserialize(*args, **kwargs)
-        return IntegerMapping(*result)
 
-    def _serialize(self, *args: Any, **kwargs: Any) -> Any:
-        return super()._serialize(*args, **kwargs)
 
     _tuple_fields = Integer(), String()
 
 
 class StringMap(MappedField, String):
-    def _deserialize(self, *args: Any, **kwargs: Any) -> Any:
-        result = super()._deserialize(*args, **kwargs)
-        return StringMapping(*result)
 
-    def _serialize(self, *args: Any, **kwargs: Any) -> Any:
-        return super()._serialize(*args, **kwargs)
 
     _tuple_fields = String(), String()

@@ -68,15 +68,7 @@ class ModelSchema(marshmallow.Schema, metaclass=ModelSchemaMeta):
         Returns:
             dict(field_name=field_value, ...)
         """
-
-        if isinstance(data, list):
-            return [dict(self.__load_response(r or {})) for r in data]
-        elif isinstance(data, dict):
-            return dict(self.__load_response(data or {}))
-        else:
-            raise TypeError(
-                f"Response content must be {list} or {dict}, got: {type(data)}"
-            )
+        pass
 
     def __load_response(self, content: dict) -> Iterable[Tuple[str, str]]:
         """Yields deserialized response content items
@@ -86,24 +78,7 @@ class ModelSchema(marshmallow.Schema, metaclass=ModelSchemaMeta):
 
         Yields: <name>, <value>
         """
-
-        for key, value in content.items():
-            field = self._declared_fields.get(key, None)
-
-            if isinstance(field, BaseField):
-                if isinstance(value, dict) and {"value", "display_value"} <= set(
-                    value.keys()
-                ):
-                    if isinstance(field, MappedField):
-                        value = value["value"] or None, value["display_value"] or None
-                    else:
-                        value = value[field.pluck.value] or None
-            elif isinstance(field, Nested):
-                pass
-            else:  # Unknown field
-                continue
-
-            yield key, value
+        pass
 
     def __dump_payload(self, payload: dict) -> Iterable[Tuple[str, str]]:
         """Yields serialized payload
@@ -113,34 +88,9 @@ class ModelSchema(marshmallow.Schema, metaclass=ModelSchemaMeta):
 
         Yields: <name>, <value>
         """
+        pass
 
-        for key, value in payload.items():
-            if isinstance(key, BaseField):
-                key = key.name
-            elif isinstance(key, str):
-                pass
-            else:
-                raise IncompatiblePayloadField(
-                    f"Incompatible field in payload: {type(key)}"
-                )
 
-            field = getattr(self, key, None)
-            if not field:
-                raise UnknownPayloadField(f"Unknown field in payload {key}")
-
-            yield key, value
-
-    def load_content(self, *args: Any, **kwargs: Any) -> dict:
-        try:
-            return self._do_load(*args, partial=True, postprocess=True, **kwargs)
-        except marshmallow.exceptions.ValidationError as e:
-            raise DeserializationError(e)
-
-    def loads(self, *args: Any, **kwargs: Any) -> dict:
-        try:
-            return super().loads(*args, **kwargs)
-        except marshmallow.exceptions.ValidationError as e:
-            raise DeserializationError(e)
 
     def dumps(self, obj: dict, *args: Any, many: bool = None, **kwargs: Any) -> str:
         """Dump payload
@@ -152,15 +102,4 @@ class ModelSchema(marshmallow.Schema, metaclass=ModelSchemaMeta):
         Returns:
             JSON string
         """
-
-        if not isinstance(obj, dict):
-            raise UnexpectedPayloadType(
-                f"Invalid payload: {type(obj)}, expected: {dict}"
-            )
-
-        data = dict(self.__dump_payload(obj))
-
-        try:
-            return super().dumps(data)
-        except marshmallow.exceptions.ValidationError as e:
-            raise SerializationError(e)
+        pass

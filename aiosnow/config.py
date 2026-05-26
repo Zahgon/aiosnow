@@ -13,8 +13,6 @@ from aiosnow.exceptions import (
 
 
 class ConfigEncoder(json.JSONEncoder):
-    def default(self, o: BaseConfigSchema.ConfigSegment) -> dict:
-        return o.as_dict()
 
 
 class BaseConfigSchema(Schema):
@@ -24,20 +22,12 @@ class BaseConfigSchema(Schema):
         def __repr__(self) -> str:
             return json.dumps(self.__config, cls=ConfigEncoder, indent=4)
 
-        def as_dict(self) -> dict:
-            return self.__config
 
         def __init__(self, **config: dict):
             self.__config = config
             for k, v in config.items():
                 setattr(self, k, v)
 
-    @post_load
-    def make_object(self, data: dict, **_: Any) -> Any:
-        try:
-            return self.ConfigSegment(**data)
-        except ValidationError as exc:
-            raise ConfigurationError from exc
 
 
 class ClientConfig(BaseConfigSchema):
@@ -60,20 +50,6 @@ class ClientConfig(BaseConfigSchema):
     use_ssl = fields.Boolean(missing=True)
     verify_ssl = fields.Boolean(missing=True)
 
-    @post_load
-    def make_object(self, data: dict, **_: Any) -> Any:
-        if {"basic_auth", "oauth"} <= set(data):
-            raise AmbiguousClientAuthentication(
-                "Cannot use multiple authentication methods"
-            )
-        elif data.get("basic_auth"):
-            pass
-        else:
-            raise MissingClientAuthentication(
-                "No supported authentication method provided"
-            )
-
-        return super().make_object(data)
 
 
 class ConfigSchema(BaseConfigSchema):
@@ -91,8 +67,3 @@ class ConfigSchema(BaseConfigSchema):
     def __init__(self, *args: Any, **kwargs: Any):
         super(ConfigSchema, self).__init__(*args, **kwargs)
 
-    def load(self, *args: Any, **kwargs: Any) -> ConfigSchema:
-        try:
-            return super().load(*args, **kwargs)
-        except ValidationError as e:
-            raise ConfigurationError(e)

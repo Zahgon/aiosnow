@@ -52,21 +52,7 @@ class BaseTableModel(BaseModel):
         Yields:
             Chunk of records
         """
-
-        stream = Pagestream(
-            api_url=self._api_url,
-            query=select(selection).sysparms,
-            session=self._session,
-            fields=kwargs.pop("return_only", self._return_only)
-            or self.schema.fields.keys(),
-            nested_fields=self._nested_fields,
-            **kwargs,
-        )
-
-        while not stream.exhausted:
-            async for response in stream.get_next():
-                for record in self.schema.load_content(response.data, many=True):
-                    yield response, record
+        pass
 
     async def get(
         self, selection: Union[Selector, Condition, str] = None, **kwargs: Any
@@ -86,14 +72,7 @@ class BaseTableModel(BaseModel):
         Returns:
             Response
         """
-
-        return await self.request(
-            methods.GET,
-            query=select(selection).sysparms,
-            nested_fields=self._nested_fields,
-            resolve=True,
-            **kwargs,
-        )
+        pass
 
     async def get_one(
         self, selection: Union[Selector, Condition, str] = None, **kwargs: Any
@@ -106,28 +85,7 @@ class BaseTableModel(BaseModel):
         Returns:
             Response
         """
-
-        if not self._primary_key:
-            raise SchemaError(
-                f'The targeted "{self.__class__}" cannot be queried: '
-                f'its schema lacks a field with "is_primary" set'
-            )
-
-        response = await self.get(selection, limit=2, **kwargs)
-        if not isinstance(response.data, list):
-            raise UnexpectedResponseContent(
-                f"Expected a {list} in response to get_one(), got: {type(response.data)}",
-                status=response.status,
-            )
-        elif len(response) > 1:
-            raise TooManyItems("Too many results: expected one, got at least 2")
-        elif len(response) < 1:
-            raise NoItems("Expected a single object in response, got none")
-
-        # Assign the matched record
-        response.data = response.data[0]
-
-        return response
+        pass
 
     async def get_object_id(self, value: Union[Selector, Condition, str]) -> str:
         """Get object id by str or Condition
@@ -140,16 +98,7 @@ class BaseTableModel(BaseModel):
         Returns:
             Object id
         """
-
-        if isinstance(value, Condition):
-            response = await self.get_one(value, return_only=[self._primary_key])
-            return response[self._primary_key]
-        elif isinstance(value, str):
-            return value
-        else:
-            raise SelectError(
-                f"Selection must be of type {Condition} or {str}, not {type(value)}"
-            )
+        pass
 
     async def update(self, selection: Union[Condition, str], payload: dict) -> Response:
         """Update matching record
@@ -161,17 +110,7 @@ class BaseTableModel(BaseModel):
         Returns:
             Response
         """
-
-        sys_id = await self.get_object_id(selection)
-
-        if not isinstance(payload, dict):
-            raise PayloadValidationError(
-                f"Expected payload as a {dict}, got: {type(payload)}"
-            )
-
-        return await self.request(
-            methods.PATCH, object_id=sys_id, payload=json.dumps(payload),
-        )
+        pass
 
     async def create(self, payload: dict) -> Response:
         """Create a new record
@@ -182,8 +121,7 @@ class BaseTableModel(BaseModel):
         Returns:
             Response
         """
-
-        return await self.request(methods.POST, payload=json.dumps(payload),)
+        pass
 
     async def delete(self, selection: Union[Condition, str]) -> Response:
         """Delete matching record
@@ -194,20 +132,4 @@ class BaseTableModel(BaseModel):
         Returns:
             Response
         """
-
-        try:
-            sys_id = await self.get_object_id(selection)
-        except NoItems:
-            raise DeleteError("Cannot delete, no such record")
-
-        response = await self.request(methods.DELETE, object_id=sys_id, decode=False)
-
-        if response.status != 204:
-            text = await response.text()
-            raise RequestError(
-                f"Unexpected response for DELETE request. "
-                f"Status: {response.status}, Text: {text}",
-                response.status,
-            )
-
-        return response
+        pass

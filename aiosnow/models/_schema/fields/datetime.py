@@ -14,9 +14,4 @@ class DateTime(marshmallow.fields.DateTime, BaseField, DateTimeQueryable):
         "AttributeError: 'NoneType' object has no attribute 'opts'"
 
         @TODO - find out why DateTime schema parent fails to resolve for DateTime and remove this override"""
-
-        self.format = (
-            self.format
-            or getattr(schema.opts, self.SCHEMA_OPTS_VAR_NAME)
-            or self.DEFAULT_FORMAT
-        )
+        pass

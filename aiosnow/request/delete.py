@@ -15,5 +15,3 @@ class DeleteRequest(BaseRequest):
     def __repr__(self) -> str:
         return self._format_repr()
 
-    async def send(self, *args: Any, **kwargs: Any) -> Any:
-        return await self._send(*args, **kwargs)

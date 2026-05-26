@@ -11,10 +11,7 @@ class IntegerQueryable(BaseQueryable):
 
         All records in which the Reassignment count is nothing else but 0.
         """
-
-        return self._condition(
-            IntegerOperator.EQUALS, value, field_operator=IntegerOperator.SAME
-        )
+        pass
 
     def not_equals(self, value: int) -> Condition:
         """
@@ -22,10 +19,7 @@ class IntegerQueryable(BaseQueryable):
 
         All records in which the value for the Reassignment count is any number but 0.
         """
-
-        return self._condition(
-            IntegerOperator.NOT_EQUALS, value, field_operator=IntegerOperator.DIFFERENT
-        )
+        pass
 
     def less_than(self, value: int) -> Condition:
         """
@@ -33,10 +27,7 @@ class IntegerQueryable(BaseQueryable):
 
         All records in which the Impact field has a value of 1 - High.
         """
-
-        return self._condition(
-            IntegerOperator.LESS, value, field_operator=IntegerOperator.Related.LESS
-        )
+        pass
 
     def greater_than(self, value: int) -> Condition:
         """
@@ -44,12 +35,7 @@ class IntegerQueryable(BaseQueryable):
 
         All records in which the Impact field has a value of 3 - Low
         """
-
-        return self._condition(
-            IntegerOperator.GREATER,
-            value,
-            field_operator=IntegerOperator.Related.GREATER,
-        )
+        pass
 
     def less_or_equals(self, value: int) -> Condition:
         """
@@ -57,12 +43,7 @@ class IntegerQueryable(BaseQueryable):
 
         All records in which the Impact field has a value of 1 - High or 2 - Medium.
         """
-
-        return self._condition(
-            IntegerOperator.LESS_EQUALS,
-            value,
-            field_operator=IntegerOperator.Related.LESS_EQUALS,
-        )
+        pass
 
     def greater_or_equals(self, value: int) -> Condition:
         """
@@ -70,12 +51,7 @@ class IntegerQueryable(BaseQueryable):
 
         All records in which the Impact field has a value of 2 - Medium or 3 - Low.
         """
-
-        return self._condition(
-            IntegerOperator.GREATER_EQUALS,
-            value,
-            field_operator=IntegerOperator.Related.GREATER_EQUALS,
-        )
+        pass
 
     def between(self, value1: int, value2: int) -> Condition:
         """
@@ -86,6 +62,4 @@ class IntegerQueryable(BaseQueryable):
         2 - Medium
         3 - Low
         """
-
-        value = f"{value1}@{value2}"
-        return self._condition(IntegerOperator.BETWEEN, value)
+        pass

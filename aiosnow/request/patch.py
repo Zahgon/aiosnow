@@ -18,5 +18,3 @@ class PatchRequest(BaseRequest):
             f"object_id: {self.object_id}, payload: {self.payload}"
         )
 
-    async def send(self, *args: Any, **kwargs: Any) -> Any:
-        return await self._send(data=self.payload, **kwargs)

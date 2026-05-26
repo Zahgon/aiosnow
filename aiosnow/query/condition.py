@@ -44,8 +44,6 @@ class Condition:
 
         return chain
 
-    def _merge_registry(self, registry: list) -> None:
-        self.registry += registry
 
     def _add_condition(self, cond: Condition, operator: str) -> Condition:
         """Adds a new condition to chain
@@ -56,11 +54,7 @@ class Condition:
 
         Returns: self
         """
-
-        cond.operator_logical = str(operator)
-        self._merge_registry(cond.registry)
-
-        return self
+        pass
 
     def __and__(self, next_cond: Condition) -> Condition:
         """Appends ^ Condition to chain"""

@@ -88,30 +88,8 @@ class BaseModel(metaclass=BaseModelMeta):
     def _api_url(self) -> Any:
         pass
 
-    async def request(self, method: str, *args: Any, **kwargs: Any) -> Response:
-        req_cls = req_cls_map[method]
-        decode = kwargs.pop("decode", True)
-        response = await req_cls(
-            *args,
-            api_url=kwargs.pop("url", self._api_url),
-            session=self._session,
-            fields=kwargs.pop("return_only", self._config["return_only"]),
-            **kwargs,
-        ).send(decode=decode)
 
-        if decode:
-            response.data = self.schema.load_content(
-                response.data, many=isinstance(response.data, list)
-            )
 
-        return response
-
-    async def _close_self(self) -> None:
-        self._log.debug(f"Closing session {self._session} of {self}")
-        await self._session.close()
-
-    async def _close_session(self) -> None:
-        await self._close_self()
 
     async def __aenter__(self) -> BaseModel:
         return self

@@ -11,10 +11,7 @@ class StringQueryable(BaseQueryable):
 
         All records in which the Short description says nothing else but "Network storage is unavailable."
         """
-
-        return self._condition(
-            StringOperator.EQUALS, value, field_operator=StringOperator.SAME
-        )
+        pass
 
     def not_equals(self, value: str) -> Condition:
         """
@@ -23,10 +20,7 @@ class StringQueryable(BaseQueryable):
         All records in which the value for the Short description field says anything but "Network storage
         is unavailable."
         """
-
-        return self._condition(
-            StringOperator.NOT_EQUALS, value, field_operator=StringOperator.DIFFERENT
-        )
+        pass
 
     def starts_with(self, value: str) -> Condition:
         """
@@ -34,8 +28,7 @@ class StringQueryable(BaseQueryable):
 
         All records in which the characters "SAP" appear at the beginning of the value for the Short description field.
         """
-
-        return self._condition(StringOperator.STARTSWITH, value)
+        pass
 
     def ends_with(self, value: str) -> Condition:
         """
@@ -43,8 +36,7 @@ class StringQueryable(BaseQueryable):
 
         All records in which the string "outage" appears at the end of the value for the Short description field.
         """
-
-        return self._condition(StringOperator.ENDSWITH, value)
+        pass
 
     def contains(self, value: str) -> Condition:
         """
@@ -52,8 +44,7 @@ class StringQueryable(BaseQueryable):
 
         All records in which the characters "SAP" appear anywhere in the value for the Short description field.
         """
-
-        return self._condition(StringOperator.CONTAINS, value)
+        pass
 
     def not_contains(self, value: str) -> Condition:
         """
@@ -61,8 +52,7 @@ class StringQueryable(BaseQueryable):
 
         All records in which the characters "SAP" do not appear anywhere in the value for the Short description field.
         """
-
-        return self._condition(StringOperator.NOT_CONTAINS, value)
+        pass
 
     def less_or_equals(self, value: str) -> Condition:
         """
@@ -72,8 +62,7 @@ class StringQueryable(BaseQueryable):
             - the first letter is any letter between "a" and "s"
             - the exact value is "s"
         """
-
-        return self._condition(StringOperator.LESS_EQUALS, value)
+        pass
 
     def greater_or_equals(self, value: str) -> Condition:
         """
@@ -83,8 +72,7 @@ class StringQueryable(BaseQueryable):
             - the first letter is any letter between "s" and "z"
             - the exact value is "s"
         """
-
-        return self._condition(StringOperator.GREATER_EQUALS, value)
+        pass
 
     def between(self, value1: str, value2: str) -> Condition:
         """
@@ -92,6 +80,4 @@ class StringQueryable(BaseQueryable):
 
         All records in which the first letter in the Short description field is "q," "r," "s," or "t."
         """
-
-        value = f"{value1}@{value2}"
-        return self._condition(StringOperator.BETWEEN, value)
+        pass

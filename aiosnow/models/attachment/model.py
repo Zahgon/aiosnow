@@ -27,9 +27,6 @@ class AttachmentModel(BaseTableModel, AttachmentModelSchema):
     async def update(self, selection: Union[Condition, str], payload: dict) -> Response:
         raise AttributeError("Attachment doesn't support update()")
 
-    @property
-    def _api_url(self) -> str:
-        return self._client.base_url + "/api/now/attachment"
 
     async def download(
         self, selection: Union[Selector, Condition, str], dst_dir: str = "."
@@ -42,17 +39,7 @@ class AttachmentModel(BaseTableModel, AttachmentModelSchema):
 
         Returns: FileWriter
         """
-
-        meta = await self.get_one(selection)
-        data = await self.request(
-            methods.GET, url=meta["download_link"], resolve=False, decode=False,
-        )
-        with FileWriter(meta["file_name"], dst_dir) as f:
-            await self.loop.run_in_executor(
-                self.io_pool_exc, f.write, await data.read()
-            )
-
-        return f
+        pass
 
     async def upload(
         self, table_name: str, record_sys_id: str, file_name: str, dir_name: str
@@ -67,18 +54,4 @@ class AttachmentModel(BaseTableModel, AttachmentModelSchema):
 
         Returns: ClientResponse
         """
-
-        with FileReader(file_name, dir_name) as f:
-            content = await self.loop.run_in_executor(self.io_pool_exc, f.read)
-
-        content_type, _ = guess_type(file_name)
-        response = await self.request(
-            methods.POST,
-            url=f"{self._api_url}/file",
-            params=dict(
-                table_name=table_name, table_sys_id=record_sys_id, file_name=file_name
-            ),
-            headers={"Content-type": content_type},
-            payload=content,
-        )
-        return response
+        pass

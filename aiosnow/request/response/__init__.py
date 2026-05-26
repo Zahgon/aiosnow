@@ -64,29 +64,7 @@ class Response(ClientResponse):
         Raises:
             RequestError: If there was an error in the request-response content
         """
-
-        data = await self.json()
-
-        if not isinstance(data, dict):
-            if self.status == 204:
-                self.data = {}
-                return
-
-            await self._handle_error()
-
-        content = ContentSchema(unknown=EXCLUDE, many=False).load(data)
-
-        if "error" in content:
-            err = content["error"]
-            msg = (
-                f"{err['message']}: {err['detail']}"
-                if err["detail"]
-                else err["message"]
-            )
-
-            raise RequestError(msg, self.status)
-
-        self.data = content["result"]
+        pass
 
     async def _handle_error(self) -> None:
         """Something went seriously wrong.
@@ -98,21 +76,4 @@ class Response(ClientResponse):
             - UnexpectedResponseContent: If the request was successful, but the request-response contains
             unexpected data
         """
-
-        try:
-            # Something went wrong, most likely out of the ServiceNow application's control:
-            # Raise exception if we got a HTTP error status back.
-            self.raise_for_status()
-        except (
-            client_exceptions.ClientResponseError,
-            http_exceptions.HttpProcessingError,
-        ) as exc:
-            raise ErrorResponse(exc.message, exc.code)
-        except web_exceptions.HTTPException as exc:
-            raise ErrorResponse(exc.text or "", exc.status)
-        else:
-            # Non-JSON content along with a HTTP 200 returned: Unexpected.
-            text = await self.text()
-            raise UnexpectedResponseContent(
-                f"Unexpected response received from server: {text}", 200
-            )
+        pass

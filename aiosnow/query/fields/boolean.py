@@ -11,8 +11,7 @@ class BooleanQueryable(BaseQueryable):
 
         All records in which the Active field is True.
         """
-
-        return self._condition(BooleanOperator.EQUALS, "true")
+        pass
 
     def is_falsy(self) -> Condition:
         """
@@ -20,5 +19,4 @@ class BooleanQueryable(BaseQueryable):
 
         All records in which the Active field is False, empty, or NULL.
         """
-
-        return self._condition(BooleanOperator.NOT_EQUALS, "true")
+        pass

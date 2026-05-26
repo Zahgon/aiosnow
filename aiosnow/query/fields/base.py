@@ -46,22 +46,6 @@ class BaseQueryable:
     def greater_or_equals(self, other: Any) -> Condition:
         raise NotImplementedError
 
-    def _condition(
-        self, operator: str, value: Union[str, int] = None, field_operator: str = ""
-    ) -> Condition:
-        if isinstance(value, self.__class__):
-            if not field_operator:
-                raise UnexpectedValue(
-                    f"{operator} does not support field-to-field comparison"
-                )
-
-            operator = field_operator
-            value = value.name
-
-        if not isinstance(self.name, str):
-            raise AiosnowException(f"Missing left operand of {self.__class__}")
-
-        return Condition(self.name, operator, value)
 
     def in_list(self, values: list) -> Condition:
         """
@@ -69,8 +53,7 @@ class BaseQueryable:
 
         All records in which the Impact field has one of the values 3 or 4.
         """
-
-        return self._condition(BaseOperator.ONEOF, serialize_list(values))
+        pass
 
     def not_in_list(self, values: list) -> Condition:
         """
@@ -78,22 +61,19 @@ class BaseQueryable:
 
         All records in which the Impact field does not have one of the values 3 or 4.
         """
-
-        return self._condition(BaseOperator.NOT_ONEOF, serialize_list(values))
+        pass
 
     def is_empty(self) -> Condition:
         """
         All records in which there is no value in the given field
         """
-
-        return self._condition(BaseOperator.EMPTY)
+        pass
 
     def is_populated(self) -> Condition:
         """
         All records in which there is any value in the given field
         """
-
-        return self._condition(BaseOperator.POPULATED)
+        pass
 
     def is_anything(self) -> Condition:
         """
@@ -102,5 +82,4 @@ class BaseQueryable:
             - empty
             - NULL
         """
-
-        return self._condition(BaseOperator.ANYTHING)
+        pass

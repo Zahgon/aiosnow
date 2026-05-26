@@ -20,5 +20,3 @@ class PostRequest(BaseRequest):
 
         return self._format_repr(f"payload: {self.payload}")
 
-    async def send(self, *args: Any, **kwargs: Any) -> Any:
-        return await self._send(data=self.payload, **kwargs)
